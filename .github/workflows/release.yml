@@ -1,0 +1,94 @@
+name: 构建与发布
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  build:
+    name: 测试、构建与发布
+    runs-on: macos-26
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      APP: DerivedData/Build/Products/Release/StartCursorLock.app
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 测试
+        run: swift test --package-path CursorLockKit
+
+      - name: 构建
+        run: |
+          xcodebuild build -quiet \
+            -project StartCursorLock.xcodeproj -scheme StartCursorLock -configuration Release \
+            -destination 'platform=macOS,arch=arm64' -derivedDataPath DerivedData \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }}
+
+      # 仅当 main 分支上的版本号尚未发布时执行后续步骤。
+      - name: 检查版本
+        id: version
+        if: github.event_name == 'push'
+        run: |
+          version=$(plutil -extract CFBundleShortVersionString raw "$APP/Contents/Info.plist")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "v$version 已发布，跳过。"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 提取更新日志
+        if: steps.version.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          awk -v heading="## $VERSION" '/^## / { found = ($0 == heading); next } found' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error file=CHANGELOG.md::缺少 $VERSION 的更新内容"
+            exit 1
+          fi
+
+      # 使用固定证书签名，用户更新后无需重新授权辅助功能。
+      - name: 签名
+        if: steps.version.outputs.publish == 'true'
+        env:
+          CERTIFICATE: ${{ secrets.SIGNING_CERTIFICATE }}
+          CERTIFICATE_PASSWORD: ${{ secrets.SIGNING_CERTIFICATE_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          password=$(uuidgen)
+          base64 --decode <<< "$CERTIFICATE" > "$RUNNER_TEMP/certificate.p12"
+          security create-keychain -p "$password" "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" -P "$CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain" > /dev/null
+          codesign --force --options runtime --timestamp=none --keychain "$keychain" --sign StartCursorLock "$APP"
+          codesign --verify --strict --verbose=2 "$APP"
+          security delete-keychain "$keychain"
+          rm "$RUNNER_TEMP/certificate.p12"
+
+      - name: 打包
+        if: steps.version.outputs.publish == 'true'
+        env:
+          NAME: StartCursorLock-${{ steps.version.outputs.version }}
+        run: |
+          mkdir -p dist/dmg
+          ditto -c -k --keepParent "$APP" "dist/$NAME.zip"
+          ditto "$APP" dist/dmg/StartCursorLock.app
+          ln -s /Applications dist/dmg/Applications
+          hdiutil create -volname StartCursorLock -srcfolder dist/dmg -format UDZO "dist/$NAME.dmg"
+
+      - name: 发布
+        if: steps.version.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "v$VERSION" "dist/StartCursorLock-$VERSION.dmg" "dist/StartCursorLock-$VERSION.zip" \
+            --title "StartCursorLock $VERSION" --notes-file "$RUNNER_TEMP/notes.md" --target "$GITHUB_SHA"
