@@ -56,7 +56,6 @@ jobs:
           fi
 
       # 使用固定证书签名，用户更新后无需重新授权辅助功能。
-      # 证书名称为 StartCursorLock，与应用标识一样沿用最初的拼写，不可更改。
       - name: 签名
         if: steps.version.outputs.publish == 'true'
         env:
@@ -71,7 +70,7 @@ jobs:
           security list-keychains -d user -s "$keychain"
           security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" -P "$CERTIFICATE_PASSWORD" -T /usr/bin/codesign
           security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain" > /dev/null
-          codesign --force --options runtime --timestamp=none --keychain "$keychain" --sign StartCursorLock "$APP"
+          codesign --force --options runtime --timestamp=none --keychain "$keychain" --sign STARTCursorLock "$APP"
           codesign --verify --strict --verbose=2 "$APP"
           security delete-keychain "$keychain"
           rm "$RUNNER_TEMP/certificate.p12"

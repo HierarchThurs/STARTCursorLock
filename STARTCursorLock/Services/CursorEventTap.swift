@@ -84,7 +84,7 @@ final class CursorEventTap {
             CFRunLoopAddSource(CFRunLoopGetCurrent(), source, .defaultMode)
             CFRunLoopRun()
         }
-        thread.name = "com.hierarch.StartCursorLock.EventTap"
+        thread.name = "com.hierarch.STARTCursorLock.EventTap"
         thread.qualityOfService = .userInteractive
         thread.start()
         return true
