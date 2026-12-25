@@ -9,7 +9,7 @@
 
 在 macOS 上将鼠标限制在腾讯 START 云游戏画面内的菜单栏工具
 
-[![构建与发布](https://github.com/HierarchThurs/StartCursorLock/actions/workflows/release.yml/badge.svg)](https://github.com/HierarchThurs/StartCursorLock/actions/workflows/release.yml)
+[![构建与发布](https://img.shields.io/github/actions/workflow/status/HierarchThurs/StartCursorLock/release.yml?branch=main&label=%E6%9E%84%E5%BB%BA)](https://github.com/HierarchThurs/StartCursorLock/actions/workflows/release.yml)
 [![最新版本](https://img.shields.io/github/v/release/HierarchThurs/StartCursorLock?label=%E7%89%88%E6%9C%AC)](https://github.com/HierarchThurs/StartCursorLock/releases/latest)
 [![macOS 13+](https://img.shields.io/badge/macOS-13%2B-black)](#系统要求)
 [![MIT](https://img.shields.io/github/license/HierarchThurs/StartCursorLock?label=%E8%AE%B8%E5%8F%AF%E8%AF%81)](LICENSE)
