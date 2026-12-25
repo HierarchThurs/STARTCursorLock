@@ -29,4 +29,5 @@ xcuserdata/
 
 # 本地文档与工具配置
 docs/
+AGENTS.md
 .claude/
