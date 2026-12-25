@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A10000000000000000000006"
-               BuildableName = "StartCursorLock.app"
-               BlueprintName = "StartCursorLock"
-               ReferencedContainer = "container:StartCursorLock.xcodeproj">
+               BuildableName = "STARTCursorLock.app"
+               BlueprintName = "STARTCursorLock"
+               ReferencedContainer = "container:STARTCursorLock.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -56,9 +56,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A10000000000000000000006"
-            BuildableName = "StartCursorLock.app"
-            BlueprintName = "StartCursorLock"
-            ReferencedContainer = "container:StartCursorLock.xcodeproj">
+            BuildableName = "STARTCursorLock.app"
+            BlueprintName = "STARTCursorLock"
+            ReferencedContainer = "container:STARTCursorLock.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -73,9 +73,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A10000000000000000000006"
-            BuildableName = "StartCursorLock.app"
-            BlueprintName = "StartCursorLock"
-            ReferencedContainer = "container:StartCursorLock.xcodeproj">
+            BuildableName = "STARTCursorLock.app"
+            BlueprintName = "STARTCursorLock"
+            ReferencedContainer = "container:STARTCursorLock.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

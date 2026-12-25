@@ -2,21 +2,21 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg">
-  <img src=".github/assets/logo-light.svg" width="72" alt="StartCursorLock">
+  <img src=".github/assets/logo-light.svg" width="72" alt="STARTCursorLock">
 </picture>
 
-# StartCursorLock
+# STARTCursorLock
 
 在 macOS 上将鼠标限制在腾讯 START 云游戏画面内的菜单栏工具
 
-[![构建与发布](https://img.shields.io/github/actions/workflow/status/HierarchThurs/StartCursorLock/release.yml?branch=main&label=%E6%9E%84%E5%BB%BA)](https://github.com/HierarchThurs/StartCursorLock/actions/workflows/release.yml)
-[![最新版本](https://img.shields.io/github/v/release/HierarchThurs/StartCursorLock?label=%E7%89%88%E6%9C%AC)](https://github.com/HierarchThurs/StartCursorLock/releases/latest)
+[![构建与发布](https://img.shields.io/github/actions/workflow/status/HierarchThurs/STARTCursorLock/release.yml?branch=main&label=%E6%9E%84%E5%BB%BA)](https://github.com/HierarchThurs/STARTCursorLock/actions/workflows/release.yml)
+[![最新版本](https://img.shields.io/github/v/release/HierarchThurs/STARTCursorLock?label=%E7%89%88%E6%9C%AC)](https://github.com/HierarchThurs/STARTCursorLock/releases/latest)
 [![macOS 13+](https://img.shields.io/badge/macOS-13%2B-black)](#系统要求)
-[![MIT](https://img.shields.io/github/license/HierarchThurs/StartCursorLock?label=%E8%AE%B8%E5%8F%AF%E8%AF%81)](LICENSE)
+[![MIT](https://img.shields.io/github/license/HierarchThurs/STARTCursorLock?label=%E8%AE%B8%E5%8F%AF%E8%AF%81)](LICENSE)
 
 </div>
 
-START 云游戏的画面通常为 16:9。在 16:10 或带刘海的显示器上全屏时，鼠标会滑入画面外的黑边，连接多台显示器时还会移出游戏。StartCursorLock 自动识别游戏画面的实际范围，并将鼠标限制在其中。
+START 云游戏的画面通常为 16:9。在 16:10 或带刘海的显示器上全屏时，鼠标会滑入画面外的黑边，连接多台显示器时还会移出游戏。STARTCursorLock 自动识别游戏画面的实际范围，并将鼠标限制在其中。
 
 ## 功能
 
@@ -34,12 +34,12 @@ START 云游戏的画面通常为 16:9。在 16:10 或带刘海的显示器上�
 
 ## 安装
 
-1. 从 [Releases](https://github.com/HierarchThurs/StartCursorLock/releases/latest) 下载 `.dmg` 或 `.zip`，将 StartCursorLock 拖入「应用程序」文件夹。
+1. 从 [Releases](https://github.com/HierarchThurs/STARTCursorLock/releases/latest) 下载 `.dmg` 或 `.zip`，将 STARTCursorLock 拖入「应用程序」文件夹。
 2. 打开应用。安装包未经 Apple 公证，首次打开会被系统阻止，请前往「系统设置 → 隐私与安全性」，点按「仍要打开」。
-3. 在应用的设置窗口中点按「申请权限…」，并在系统设置的「辅助功能」中打开 StartCursorLock。点按「检测」可确认授权结果。
+3. 在应用的设置窗口中点按「申请权限…」，并在系统设置的「辅助功能」中打开 STARTCursorLock。点按「检测」可确认授权结果。
 
 > [!NOTE]
-> 若系统设置中已打开开关，但检测结果仍为未授权，请从列表中移除 StartCursorLock 后重新申请。
+> 若系统设置中已打开开关，但检测结果仍为未授权，请从列表中移除 STARTCursorLock 后重新申请。
 
 ## 使用
 
@@ -71,7 +71,7 @@ START 云游戏的画面通常为 16:9。在 16:10 或带刘海的显示器上�
 
 ## 权限与隐私
 
-StartCursorLock 仅需要**辅助功能**权限，用于识别游戏窗口和修正鼠标坐标，不需要屏幕录制或输入监控权限。
+STARTCursorLock 仅需要**辅助功能**权限，用于识别游戏窗口和修正鼠标坐标，不需要屏幕录制或输入监控权限。
 
 - 不读取游戏画面，不记录键盘输入。
 - 不修改或注入 START 客户端，不要求关闭系统完整性保护。
@@ -90,9 +90,9 @@ StartCursorLock 仅需要**辅助功能**权限，用于识别游戏窗口和修
 需要 Xcode 26 或更高版本。
 
 ```bash
-git clone https://github.com/HierarchThurs/StartCursorLock.git
-cd StartCursorLock
-open StartCursorLock.xcodeproj
+git clone https://github.com/HierarchThurs/STARTCursorLock.git
+cd STARTCursorLock
+open STARTCursorLock.xcodeproj
 ```
 
 运行单元测试：
@@ -104,7 +104,7 @@ swift test --package-path CursorLockKit
 ### 项目结构
 
 ```text
-StartCursorLock/          应用
+STARTCursorLock/          应用
 ├── App/                  生命周期、菜单栏与限制流程
 ├── Models/               设置、运行状态与快捷键
 ├── Services/             窗口识别、事件拦截、权限与诊断
@@ -116,7 +116,7 @@ CursorLockKit/            与界面无关的核心逻辑及单元测试
 
 ## 反馈问题
 
-请先在「设置 → 日志」中开启记录，重现问题后导出日志，再提交 [Issue](https://github.com/HierarchThurs/StartCursorLock/issues) 并附上日志文件。日志包含电脑型号、系统版本、显示器与鼠标参数，以及同时拦截鼠标的程序名称，不含账号信息和键盘输入。
+请先在「设置 → 日志」中开启记录，重现问题后导出日志，再提交 [Issue](https://github.com/HierarchThurs/STARTCursorLock/issues) 并附上日志文件。日志包含电脑型号、系统版本、显示器与鼠标参数，以及同时拦截鼠标的程序名称，不含账号信息和键盘输入。
 
 更新内容见[更新日志](CHANGELOG.md)。
 

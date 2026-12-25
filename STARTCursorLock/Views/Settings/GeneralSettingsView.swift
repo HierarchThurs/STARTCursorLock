@@ -37,7 +37,7 @@ struct GeneralSettingsView: View {
         HStack(spacing: 14) {
             LogoShape().fill(colorScheme == .dark ? .white : .black).frame(width: 34, height: 40)
             VStack(alignment: .leading, spacing: 2) {
-                Text("StartCursorLock").font(.headline)
+                Text("STARTCursorLock").font(.headline)
                 Label(AppStatus.launcherTitle(isRunning: status.isLauncherRunning),
                       systemImage: status.isLauncherRunning ? "checkmark.circle.fill" : "circle.dashed")
                     .foregroundStyle(status.isLauncherRunning ? AnyShapeStyle(.green) : AnyShapeStyle(.secondary))
@@ -68,8 +68,8 @@ struct GeneralSettingsView: View {
 
     private var permissionDescription: String {
         if permission.isGranted { return "用于识别游戏窗口和限制鼠标，不读取画面，不记录键盘。" }
-        if hasCheckedPermission { return "未检测到授权。如果系统设置中已经打开，请先移除 StartCursorLock，再重新申请。" }
-        return "申请后，在系统设置中打开 StartCursorLock 的开关，授权后自动生效。"
+        if hasCheckedPermission { return "未检测到授权。如果系统设置中已经打开，请先移除 STARTCursorLock，再重新申请。" }
+        return "申请后，在系统设置中打开 STARTCursorLock 的开关，授权后自动生效。"
     }
 
     @ViewBuilder private var loginItemRows: some View {

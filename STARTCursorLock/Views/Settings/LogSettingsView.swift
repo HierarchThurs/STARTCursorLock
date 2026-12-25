@@ -54,7 +54,7 @@ struct LogSettingsView: View {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyyMMdd-HHmm"
         let panel = NSSavePanel()
-        panel.nameFieldStringValue = "StartCursorLock-\(formatter.string(from: Date())).txt"
+        panel.nameFieldStringValue = "STARTCursorLock-\(formatter.string(from: Date())).txt"
         panel.beginSheetModal(for: window) { response in
             guard response == .OK, let url = panel.url else { return }
             do {

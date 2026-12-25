@@ -8,7 +8,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let status = AppStatus()
     private let permission = AccessibilityPermission()
     private let hotKeys = HotKeyCenter()
-    private let log = RollingLog(directory: .libraryDirectory.appending(path: "Logs/StartCursorLock"))
+    private let log = RollingLog(directory: .libraryDirectory.appending(path: "Logs/STARTCursorLock"))
     private lazy var controller = CursorLockController(settings: settings, status: status, permission: permission,
                                                        hotKeys: hotKeys, log: log)
     private lazy var settingsWindow = SettingsWindowController(settings: settings, status: status,

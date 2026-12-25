@@ -31,7 +31,7 @@ extension NSImage {
             return true
         }
         image.isTemplate = true
-        image.accessibilityDescription = "StartCursorLock"
+        image.accessibilityDescription = "STARTCursorLock"
         return image
     }()
 }

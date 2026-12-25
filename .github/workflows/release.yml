@@ -16,7 +16,7 @@ jobs:
     permissions:
       contents: write
     env:
-      APP: DerivedData/Build/Products/Release/StartCursorLock.app
+      APP: DerivedData/Build/Products/Release/STARTCursorLock.app
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
@@ -27,7 +27,7 @@ jobs:
       - name: 构建
         run: |
           xcodebuild build -quiet \
-            -project StartCursorLock.xcodeproj -scheme StartCursorLock -configuration Release \
+            -project STARTCursorLock.xcodeproj -scheme STARTCursorLock -configuration Release \
             -destination 'platform=macOS,arch=arm64' -derivedDataPath DerivedData \
             CURRENT_PROJECT_VERSION=${{ github.run_number }}
 
@@ -56,6 +56,7 @@ jobs:
           fi
 
       # 使用固定证书签名，用户更新后无需重新授权辅助功能。
+      # 证书名称为 StartCursorLock，与应用标识一样沿用最初的拼写，不可更改。
       - name: 签名
         if: steps.version.outputs.publish == 'true'
         env:
@@ -78,18 +79,18 @@ jobs:
       - name: 打包
         if: steps.version.outputs.publish == 'true'
         env:
-          NAME: StartCursorLock-${{ steps.version.outputs.version }}
+          NAME: STARTCursorLock-${{ steps.version.outputs.version }}
         run: |
           mkdir -p dist/dmg
           ditto -c -k --keepParent "$APP" "dist/$NAME.zip"
-          ditto "$APP" dist/dmg/StartCursorLock.app
+          ditto "$APP" dist/dmg/STARTCursorLock.app
           ln -s /Applications dist/dmg/Applications
-          hdiutil create -volname StartCursorLock -srcfolder dist/dmg -format UDZO "dist/$NAME.dmg"
+          hdiutil create -volname STARTCursorLock -srcfolder dist/dmg -format UDZO "dist/$NAME.dmg"
 
       - name: 发布
         if: steps.version.outputs.publish == 'true'
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          gh release create "v$VERSION" "dist/StartCursorLock-$VERSION.dmg" "dist/StartCursorLock-$VERSION.zip" \
-            --title "StartCursorLock $VERSION" --notes-file "$RUNNER_TEMP/notes.md" --target "$GITHUB_SHA"
+          gh release create "v$VERSION" "dist/STARTCursorLock-$VERSION.dmg" "dist/STARTCursorLock-$VERSION.zip" \
+            --title "STARTCursorLock $VERSION" --notes-file "$RUNNER_TEMP/notes.md" --target "$GITHUB_SHA"

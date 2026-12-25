@@ -24,7 +24,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
         observation = status.$blocker.combineLatest(status.$isLauncherRunning).sink { [weak self] blocker, isRunning in
             let button = self?.statusItem.button
             button?.appearsDisabled = blocker != nil
-            button?.toolTip = "StartCursorLock · \(blocker?.rawValue ?? AppStatus.launcherTitle(isRunning: isRunning))"
+            button?.toolTip = "STARTCursorLock · \(blocker?.rawValue ?? AppStatus.launcherTitle(isRunning: isRunning))"
         }
     }
 
@@ -44,7 +44,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
         menu.addItem(.separator())
         menu.addItem(makeItem("设置…", symbol: "gearshape", action: #selector(openSettings)))
         menu.addItem(.separator())
-        menu.addItem(makeItem("退出 StartCursorLock", symbol: "power", action: #selector(quit)))
+        menu.addItem(makeItem("退出 STARTCursorLock", symbol: "power", action: #selector(quit)))
     }
 
     private func makeLauncherItem() -> NSMenuItem {

@@ -11,14 +11,14 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A10000000000000000000005 /* StartCursorLock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StartCursorLock.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000005 /* STARTCursorLock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = STARTCursorLock.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000013 /* CursorLockKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = CursorLockKit; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		A10000000000000000000004 /* StartCursorLock */ = {
+		A10000000000000000000004 /* STARTCursorLock */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = StartCursorLock;
+			path = STARTCursorLock;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -38,7 +38,7 @@
 		A10000000000000000000002 = {
 			isa = PBXGroup;
 			children = (
-				A10000000000000000000004 /* StartCursorLock */,
+				A10000000000000000000004 /* STARTCursorLock */,
 				A10000000000000000000013 /* CursorLockKit */,
 				A10000000000000000000003 /* Products */,
 			);
@@ -47,7 +47,7 @@
 		A10000000000000000000003 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A10000000000000000000005 /* StartCursorLock.app */,
+				A10000000000000000000005 /* STARTCursorLock.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -55,9 +55,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A10000000000000000000006 /* StartCursorLock */ = {
+		A10000000000000000000006 /* STARTCursorLock */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A10000000000000000000010 /* Build configuration list for PBXNativeTarget "StartCursorLock" */;
+			buildConfigurationList = A10000000000000000000010 /* Build configuration list for PBXNativeTarget "STARTCursorLock" */;
 			buildPhases = (
 				A10000000000000000000007 /* Sources */,
 				A10000000000000000000008 /* Frameworks */,
@@ -68,14 +68,14 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				A10000000000000000000004 /* StartCursorLock */,
+				A10000000000000000000004 /* STARTCursorLock */,
 			);
-			name = StartCursorLock;
+			name = STARTCursorLock;
 			packageProductDependencies = (
 				A1000000000000000000000B /* CursorLockKit */,
 			);
-			productName = StartCursorLock;
-			productReference = A10000000000000000000005 /* StartCursorLock.app */;
+			productName = STARTCursorLock;
+			productReference = A10000000000000000000005 /* STARTCursorLock.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -88,7 +88,7 @@
 				LastSwiftUpdateCheck = 2600;
 				LastUpgradeCheck = 2600;
 			};
-			buildConfigurationList = A1000000000000000000000D /* Build configuration list for PBXProject "StartCursorLock" */;
+			buildConfigurationList = A1000000000000000000000D /* Build configuration list for PBXProject "STARTCursorLock" */;
 			developmentRegion = "zh-Hans";
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -105,7 +105,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A10000000000000000000006 /* StartCursorLock */,
+				A10000000000000000000006 /* STARTCursorLock */,
 			);
 		};
 /* End PBXProject section */
@@ -209,7 +209,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A1000000000000000000000D /* Build configuration list for PBXProject "StartCursorLock" */ = {
+		A1000000000000000000000D /* Build configuration list for PBXProject "STARTCursorLock" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A1000000000000000000000E /* Debug */,
@@ -218,7 +218,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A10000000000000000000010 /* Build configuration list for PBXNativeTarget "StartCursorLock" */ = {
+		A10000000000000000000010 /* Build configuration list for PBXNativeTarget "STARTCursorLock" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A10000000000000000000011 /* Debug */,
